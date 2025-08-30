@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broker Portal</title>
+  <style>
+    /* ==== RESET ==== */
+    * {margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+    body {background:#0d1b2a;color:#fff;overflow-x:hidden;}
+
+    header {background:#1b263b;padding:15px;text-align:center;position:sticky;top:0;z-index:1000;}
+    header h1 {color:#fca311;font-size:28px;}
+
+    /* Crypto ticker */
+    .ticker {background:#14213d;overflow:hidden;white-space:nowrap;}
+    .ticker span {
+      display:inline-block;
+      padding:10px 50px;
+      font-weight:bold;
+      color:#fca311;
+      animation: ticker 20s linear infinite;
+    }
+    @keyframes ticker {
+      0% {transform:translateX(100%);}
+      100% {transform:translateX(-100%);}
+    }
+
+    /* Landing section */
+    .landing {padding:60px 20px;text-align:center;}
+    .landing h2 {font-size:32px;color:#fca311;}
+    .landing p {margin-top:10px;font-size:18px;color:#e5e5e5;}
+
+    .btn {padding:12px 25px;margin:10px;border:none;cursor:pointer;
+      background:#fca311;color:#000;border-radius:5px;font-weight:bold;}
+    .btn:hover {background:#ffb733;}
+
+    /* TradingView */
+    #tradingview {margin:20px auto;width:100%;max-width:900px;height:500px;}
+
+    /* Profile card */
+    .profile {background:#1b263b;padding:20px;margin:20px auto;max-width:600px;border-radius:10px;text-align:center;display:none;}
+    .profile h3 {margin-bottom:10px;}
+    .amount {font-size:24px;color:#fca311;margin:10px 0;}
+
+    /* Withdraw options */
+    .withdraw {display:none;background:#1b263b;padding:20px;margin:20px auto;max-width:600px;border-radius:10px;}
+    .withdraw button {display:block;width:100%;margin:10px 0;}
+
+    /* Withdraw form */
+    .bank-form {display:none;background:#1b263b;padding:20px;margin:20px auto;max-width:600px;border-radius:10px;}
+    .bank-form input {width:100%;padding:10px;margin:8px 0;border-radius:5px;border:none;}
+    .bank-form button {background:#fca311;width:100%;padding:12px;border:none;border-radius:5px;font-weight:bold;}
+
+    /* About */
+    .about {padding:40px 20px;text-align:center;}
+    .about h2 {color:#fca311;font-size:28px;margin-bottom:10px;}
+    .about p {color:#ddd;font-size:18px;}
+
+    /* Login/Register Modal */
+    .modal {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;}
+    .modal-content {background:#fff;color:#000;padding:20px;border-radius:8px;width:90%;max-width:400px;}
+    .modal-content input, .modal-content select {
+      width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;
+    }
+    .close {float:right;font-weight:bold;cursor:pointer;color:red;}
+
+    /* Chat Widget */
+    .chat-icon {position:fixed;bottom:20px;right:20px;background:#fca311;color:#000;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;}
+    .chat-box {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#1b263b;color:#fff;z-index:2000;flex-direction:column;justify-content:center;align-items:center;}
+    .chat-box input {padding:10px;width:80%;margin:8px 0;border-radius:5px;border:none;}
+    .chat-box button {padding:10px 20px;background:#fca311;border:none;border-radius:5px;margin-top:10px;font-weight:bold;}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Global Crypto Broker</h1>
+  </header>
+
+  <!-- Crypto ticker -->
+  <div class="ticker">
+    <span>BTC $26,500 ▲</span>
+    <span>ETH $1,850 ▲</span>
+    <span>XRP $0.45 ▼</span>
+    <span>LTC $92 ▲</span>
+  </div>
+
+  <!-- Landing -->
+  <section class="landing">
+    <h2>Welcome to the Future of Trading</h2>
+    <p>Secure • Fast • Global</p>
+    <button class="btn" onclick="openModal('loginModal')">Login</button>
+    <button class="btn" onclick="openModal('registerModal')">Register</button>
+  </section>
+
+  <!-- TradingView -->
+  <div id="tradingview"></div>
+
+  <!-- Profile -->
+  <div class="profile" id="profileCard">
+    <h3>Welcome, <span id="userName">Trader</span></h3>
+    <div class="amount">Deposit: $0.00</div>
+    <button class="btn" onclick="document.getElementById('withdrawOptions').style.display='block'">Withdraw</button>
+  </div>
+
+  <!-- Withdraw options -->
+  <div class="withdraw" id="withdrawOptions">
+    <h3>Select Withdrawal Method</h3>
+    <button class="btn" onclick="alert('Bitcoin Wallet form coming soon')">Bitcoin Wallet</button>
+    <button class="btn" onclick="alert('Cash App form coming soon')">Cash App</button>
+    <button class="btn" onclick="alert('PayPal form coming soon')">PayPal</button>
+    <button class="btn" onclick="alert('Google Pay form coming soon')">Google Pay</button>
+    <button class="btn" onclick="showBankForm()">Bank Transfer</button>
+  </div>
+
+  <!-- Bank form -->
+  <div class="bank-form" id="bankForm">
+    <h3>Bank Transfer</h3>
+    <input type="text" placeholder="Account Holder's Name">
+    <input type="text" placeholder="Account Number">
+    <input type="text" placeholder="Bank Name">
+    <button>Transfer</button>
+  </div>
+
+  <!-- About -->
+  <section class="about">
+    <h2>About Us</h2>
+    <p>We are a trusted global broker providing seamless cryptocurrency trading with modern tools and support. Trade anywhere, anytime.</p>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h3>Login</h3>
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button class="btn" onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('registerModal')">&times;</span>
+      <h3>Register</h3>
+      <input type="text" placeholder="Full Name">
+      <input type="text" placeholder="Username">
+      <input type="email" placeholder="Email">
+      <input type="tel" placeholder="Phone Number">
+      <select>
+        <option value="">Select Country</option>
+        <option>USA</option>
+        <option>UK</option>
+        <option>India</option>
+        <option>Canada</option>
+      </select>
+      <select>
+        <option value="">Select Currency</option>
+        <option>USD</option>
+        <option>GBP</option>
+        <option>INR</option>
+        <option>CAD</option>
+      </select>
+      <input type="password" placeholder="Password">
+      <input type="password" placeholder="Confirm Password">
+      <button class="btn" onclick="register()">Register</button>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-icon" onclick="toggleChat()">💬</div>
+  <div class="chat-box" id="chatBox">
+    <h2>Customer Support</h2>
+    <input type="text" placeholder="Name">
+    <input type="tel" placeholder="Phone Number">
+    <input type="email" placeholder="Email">
+    <button onclick="alert('Support will contact you!')">Start Chat</button>
+    <button onclick="toggleChat()">Close</button>
+  </div>
+
+  <script>
+    // TradingView embed
+    new TradingView.widget({
+      "container_id": "tradingview",
+      "autosize": true,
+      "symbol": "BINANCE:BTCUSDT",
+      "interval": "D",
+      "timezone": "Etc/UTC",
+      "theme": "dark",
+      "style": "1",
+      "locale": "en",
+      "toolbar_bg": "#f1f3f6",
+      "enable_publishing": false,
+      "allow_symbol_change": true,
+      "hideideas": true
+    });
+
+    function openModal(id){document.getElementById(id).style.display='flex';}
+    function closeModal(id){document.getElementById(id).style.display='none';}
+    function login(){
+      closeModal('loginModal');
+      document.getElementById('profileCard').style.display='block';
+    }
+    function register(){
+      closeModal('registerModal');
+      alert('Registration successful. Please login.');
+    }
+    function showBankForm(){
+      document.getElementById('bankForm').style.display='block';
+    }
+    function toggleChat(){
+      let box=document.getElementById('chatBox');
+      box.style.display=(box.style.display==='flex')?'none':'flex';
+    }
+  </script>
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</body>
+</html>
